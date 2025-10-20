@@ -1,11 +1,19 @@
+// components/Projects/ProjectsSection.tsx
+
 "use client";
 
 import React, { useState } from 'react';
 import { motion, type Variants } from 'framer-motion';
+// FIX: Corrected imports assuming ProjectCard is in the same directory (./)
+import ProjectCard from '../ProjectCard';
+// FIX: Corrected import assuming data folder is two levels up (../../)
 import { projectsData, Project } from '../../data/projects'; 
-import ProjectCard from '../ProjectCard'; 
 
+
+// --- FIX: DEFINITION OF TABS ARRAY RESTORED ---
 const tabs = ['All', 'Fullstack', 'Frontend', 'Backend', 'UI/UX'];
+// ----------------------------------------------
+
 
 // Animation for the cards (These are for the inner staggering)
 const cardContainer: Variants = {
@@ -21,7 +29,7 @@ const cardItem: Variants = {
   visible: { opacity: 1, y: 0 },
 };
 
-// --- NEW: Animation for the entire section container (Scroll-In) ---
+// Animation for the entire section container (Scroll-In)
 const sectionEnter: Variants = {
     hidden: { opacity: 0, y: 50 },
     visible: { 
@@ -33,7 +41,6 @@ const sectionEnter: Variants = {
         } 
     },
 };
-// --------------------------------------------------------
 
 
 const ProjectsSection: React.FC = () => {
@@ -44,11 +51,11 @@ const ProjectsSection: React.FC = () => {
   );
 
   return (
-    <div className="bg-[#F5EEDF] text-black py-24 px-4 sm:px-12 min-h-screen">
+    // Added ID for smooth scrolling from the Hero section
+    <div className="bg-[#F5EEDF] text-black py-24 px-4 sm:px-12 min-h-screen" id="projects-section"> 
       
       <motion.div
         className="max-w-6xl mx-auto"
-        // 🔑 Apply the scroll animation to the entire section container
         variants={sectionEnter}
         initial="hidden"
         whileInView="visible" // Triggers animation on scroll
@@ -60,7 +67,7 @@ const ProjectsSection: React.FC = () => {
 
         {/* --- Tab Navigation --- */}
         <div className="flex space-x-4 mb-10 border-b-2 border-black pb-2">
-          {tabs.map(tab => (
+          {tabs.map(tab => ( // <-- 'tabs' is now defined and recognized
             <button
               key={tab}
               onClick={() => setActiveTab(tab as 'All' | Project['category'])}
@@ -81,8 +88,6 @@ const ProjectsSection: React.FC = () => {
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
           variants={cardContainer}
           initial="hidden"
-          // We let the parent (sectionEnter) handle the scroll trigger, 
-          // but we immediately run the staggering animation when the parent is visible.
           animate="visible" 
         >
           {filteredProjects.map(project => (

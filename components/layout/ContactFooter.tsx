@@ -2,16 +2,17 @@
 
 import React, { useState } from 'react';
 // 1. IMPORT ICONS: Import the specific social icons you need
-import { FaInstagram, FaFacebook, FaTiktok, FaWhatsapp } from 'react-icons/fa';
+import { FaInstagram, FaFacebook, FaTiktok, FaWhatsapp, FaLinkedin, FaGithub } from 'react-icons/fa';
 
 
 // -------------------- SOCIAL DATA --------------------
 // 2. UPDATE DATA: Use the imported Icon components in the array
 const socialLinks = [
-  { name: 'Instagram', icon: FaInstagram, href: 'https://instagram.com/yourprofile' },
-  { name: 'Facebook', icon: FaFacebook, href: 'https://facebook.com/yourprofile' },
-  { name: 'TikTok', icon: FaTiktok, href: 'https://tiktok.com/@yourprofile' },
-  { name: 'WhatsApp', icon: FaWhatsapp, href: 'https://wa.me/yournumber' },
+  { name: 'Instagram', icon: FaInstagram, href: 'https://www.instagram.com/abdoskills/' },
+  { name: 'TikTok', icon: FaTiktok, href: 'https://www.tiktok.com/@abdoskills1' },
+  { name: 'LinkedIn', icon: FaLinkedin, href: 'https://www.linkedin.com/in/abdoskills-hassan-42296a38b/' },
+  { name: 'GitHub', icon: FaGithub, href: 'https://github.com/abdoskills' },
+  { name: 'Phone', icon: FaWhatsapp, href: 'tel:01098857028' },
 ];
 
 const ContactFooter = () => {
@@ -25,7 +26,7 @@ const ContactFooter = () => {
   };
 
   return (
-    <footer className="bg-[#F5EEDF] text-black py-16 px-4 sm:px-12 border-t-2 border-black">
+    <footer id="contact-section" className="bg-[#F5EEDF] text-black py-16 px-4 sm:px-12 border-t-2 border-black">
       <div className="max-w-6xl mx-auto">
         
         <p className="text-lg mb-8 font-playwrite text-center">

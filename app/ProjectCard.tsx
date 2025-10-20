@@ -36,14 +36,23 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, variants }) => {
           {project.category}
         </span>
         <p className="mt-2 text-sm text-gray-800">{project.description}</p>
-        <Link
-          href={project.slug} 
-          target="_blank" 
-          rel="noopener noreferrer" 
-          className="mt-3 inline-block text-black font-semibold border-b border-black hover:border-b-2"
-        >
-          View Project &rarr;
-        </Link>
+          {project.category === 'Fullstack' ? (
+            <Link
+              href={`/Projects/${project.slug}`}
+              className="mt-3 inline-block text-black font-semibold border-b border-black hover:border-b-2"
+            >
+              View Project &rarr;
+            </Link>
+          ) : (
+            <Link
+              href={project.slug}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-block text-black font-semibold border-b border-black hover:border-b-2"
+            >
+              View Project &rarr;
+            </Link>
+          )}
       </div>
     </motion.div>
   );

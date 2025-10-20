@@ -1,5 +1,3 @@
-// app/page.tsx
-
 "use client"; 
 
 import React from 'react';
@@ -8,61 +6,27 @@ import { Playwrite_AU_TAS } from 'next/font/google'; // <--- ADDED FONT IMPORT
 import Header from '../components/layout/Header';
 import PerspectiveGrid from '../components/Hero/PerspectiveGrid';
 import AboutSection from '../components/layout/AboutSection';
-import ProjectsSection from '@/components/Projects/ProjectsSections';
+import ProjectsSection from '@/app/Projects/ProjectsSections';
 import ContactFooter from '@/components/layout/ContactFooter';
-
+import Link from 'next/link';
+import Image from 'next/image';
 
 // -------------------- FONT DEFINITION --------------------
-
 const playwrite = Playwrite_AU_TAS({
   weight: 'variable', 
+  subsets: ['latin'],
 });
 
-
 // -------------------- ANIMATION CONSTANTS --------------------
-
-// 1. Define the custom Spring transition object
-const springTransition: Transition = { 
-  type: "spring", 
-  stiffness: 50, 
-  damping: 15 
-};
-
-// 2. Define animation variants for main container (controls staggering)
-const contentVariants: Variants = {
-  hidden: { opacity: 0 },
-  visible: { 
-    opacity: 1, 
-    transition: { 
-      delayChildren: 0.3,
-      staggerChildren: 0.2
-    }
-  }
-};
-
-// 3. Define animation variants for left and right items
-const leftItem: Variants = {
-  hidden: { opacity: 0, x: -100 }, 
-  visible: { 
-    opacity: 1, 
-    x: 0, 
-    transition: springTransition
-  }
-};
-
-const rightItem: Variants = {
-  hidden: { opacity: 0, x: 100 }, 
-  visible: { 
-    opacity: 1, 
-    x: 0, 
-    transition: springTransition
-  }
-};
-
-// 4. Define a simple fade-in for the divider
-const dividerAnim: Variants = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { delay: 1, duration: 0.5 } }
+const springTransition: Transition = { type: "spring", stiffness: 50, damping: 15 };
+const contentVariants: Variants = { hidden: { opacity: 0 }, visible: { opacity: 1, transition: { delayChildren: 0.3, staggerChildren: 0.2 } } };
+const leftItem: Variants = { hidden: { opacity: 0, x: -100 }, visible: { opacity: 1, x: 0, transition: springTransition } };
+const rightItem: Variants = { hidden: { opacity: 0, x: 100 }, visible: { opacity: 1, x: 0, transition: springTransition } };
+const dividerAnim: Variants = { hidden: { opacity: 0 }, visible: { opacity: 1, transition: { delay: 1, duration: 0.5 } } };
+const threeDBoxVariant: Variants = {
+    hidden: { opacity: 0, rotateX: 90, y: 50 },
+    visible: { opacity: 1, rotateX: 0, y: 0, transition: { duration: 0.8, ease: "easeOut" } },
+    hover: { scale: 1.05, rotateY: 5, rotateX: 5, transition: { type: "spring", stiffness: 400, damping: 10 } }
 };
 
 
@@ -72,96 +36,104 @@ const HomePage = () => {
 
   return (
     <div className="min-h-screen">
-      <Header />
       
-      {/* -------------------- TOP SECTION (First View) -------------------- */}
-      <PerspectiveGrid>
-        <motion.div 
-          className="grid grid-cols-12 gap-6 h-full relative"
-          variants={rightItem}
-          initial="hidden"
-          animate="visible"
-        >
-          
-          {/* LEFT SIDE: Headline & Main Image (8/12 columns) */}
+      <div className="pb-40"> 
+        <Header />
+        
+        {/* -------------------- TOP SECTION (First View) -------------------- */}
+        <PerspectiveGrid>
           <motion.div 
-            className="col-span-12 md:col-span-8 flex flex-col justify-between"
-            variants={leftItem}
+            className="grid grid-cols-12 gap-6 h-full relative"
+            variants={contentVariants} 
+            initial="hidden"
+            animate="visible"
           >
             
-            {/* The main bold text (Using the custom font class) */}
-            <h1 className={`text-7xl leading-tight text-black ${playwrite.className}`}>
-              Dive Into The <br/> World Of Coding!!
-            </h1>
+            {/* LEFT SIDE: Headline & Descriptive Content (8/12 columns) */}
+            <motion.div className="col-span-12 md:col-span-8 flex flex-col justify-between" variants={leftItem}>
+              
+              <h1 className={`text-7xl leading-tight text-black ${playwrite.className}`}>
+                Dive Into The <br/> World Of Coding!!
+              </h1>
 
-            {/* The bottom-left image container (SQUARE THING 1) */}
-            <motion.div 
-              className="relative w-full h-1/2 bg-gray-400 border-2 border-black overflow-hidden"
-              variants={leftItem}
-            >
-              {/* Content/Image */}
+              {/* 3D-like Description Box */}
+              <motion.div
+                className="relative w-full h-1/2 p-8 border-4 border-black bg-white/70 text-black flex flex-col justify-center overflow-hidden"
+                variants={threeDBoxVariant} 
+                whileHover="hover"
+                style={{ perspective: 1000 }}
+              >
+                <h3 className="text-3xl font-bold mb-3">What You Will Learn</h3>
+                <p className="text-lg mb-4">
+                  Master Next.js, TypeScript, and Node.js. Build scalable, high-performance backends and beautiful, responsive frontends from scratch.
+                </p>
+                <h3 className="text-3xl font-bold mb-3 mt-4">Why Choose Us?</h3>
+                <p className="text-lg">
+                  We blend deep technical architecture (Backend) with creative, high-contrast design (Frontend) for unique, industry-ready solutions.
+                </p>
+                {/* FIX 3: SCROLL LINK IMPLEMENTED */}
+                <Link 
+                  href="#projects-section" // Link to the section ID
+                  scroll={false}           // Important: Disable default jump
+                  className="mt-4 px-6 py-2 bg-black text-white font-semibold border-2 border-black hover:bg-gray-700 transition-colors"
+                >
+                  View Projects
+                </Link>
+              </motion.div>
             </motion.div>
-          </motion.div>
 
-          {/* RIGHT SIDE: Character Image & CTAs (4/12 columns) */}
-          <motion.div 
-            className="col-span-12 md:col-span-4 flex flex-col items-center justify-between"
-            variants={rightItem}
-          >
+            {/* RIGHT SIDE: Logo (4/12 columns) */}
+            <motion.div className="col-span-12 md:col-span-4 flex flex-col items-center justify-center space-y-8" variants={rightItem}>
+              
+              {/* RESTORED & FIX 2: Logo Placeholder */}
+              <motion.div 
+                // Increased size slightly to make it the clear hero focal point
+                className="w-60 h-60 bg-black rounded-full border-4 border-black shadow-xl flex items-center justify-center" 
+                variants={rightItem}
+              >
+                {/* FIX 2: Correcting Image Path/Rendering */}
+                <Image
+                  src="/logo-a.png" 
+                  alt="Creative Logo"
+                  width={180} // Increased size
+                  height={180} // Increased size
+                  // priority={true} // Add priority to ensure fast loading if this is the main logo
+                />
+              </motion.div>
+              
+              {/* DELETED: The box under the logo is REMOVED */}
+              
+            </motion.div>
             
-            {/* Top-right character image container (SQUARE THING 2) */}
+            {/* CTABox (positioning div remains) */}
             <motion.div 
-              className="w-full h-2/3 bg-gray-400 border-2 border-black relative"
-              variants={rightItem}
-            >
-              {/* Content/Image/GenerateButton */}
+              className="absolute bottom-4 right-4"
+              initial={{ opacity: 0, y: 50 }} 
+              animate={{ opacity: 1, y: 0 }} 
+              transition={{ delay: 0.8, duration: 0.5 }}
+            > 
+               {/* Content here if needed */}
             </motion.div>
 
-            {/* Placeholder for additional right-side elements */}
-            <div className="w-full h-1/3 flex justify-center items-center">
-              {/* Any additional right-side elements */}
-            </div>
-            
           </motion.div>
-          
-          {/* Place CTABox absolutely (SQUARE THING 3) - NOW RESTORED */}
-          <motion.div 
-            className="absolute bottom-4 right-4"
-            initial={{ opacity: 0, y: 50 }} 
-            animate={{ opacity: 1, y: 0 }} 
-            transition={{ delay: 0.8, duration: 0.5 }}
-          > 
-          </motion.div>
-
-        </motion.div>
-      </PerspectiveGrid>
+        </PerspectiveGrid>
+        
+        {/* Horizontal Dividers and Sections */}
+        <motion.div className="w-full h-2 bg-black border-y border-black" variants={dividerAnim} initial="hidden" animate="visible" />
+        
+        <AboutSection />
+        
+        <motion.div className="w-full h-2 bg-black border-y border-black" variants={dividerAnim} initial="hidden" animate="visible" />
+        
+        <ProjectsSection />
+        
+        <motion.div className="w-full h-1 bg-black" variants={dividerAnim} initial="hidden" animate="visible" />
+        
+      </div> 
       
-      {/* -------------------- HORIZONTAL DIVIDER LINE -------------------- */}
-      <motion.div 
-          className="w-full h-1 bg-black border-y-2 border-black" 
-          variants={dividerAnim}
-          initial="hidden"
-          animate="visible"
-      />
-      
-      {/* -------------------- DARK ABOUT SECTION (Scroll Triggered) -------------------- */}
-      <AboutSection />
-      <motion.div 
-          className="w-full h-2 bg-black border-y border-black" 
-          /* ... (animation props) ... */
-      />
-      
-      {/* -------------------- PROJECTS SECTION -------------------- */}
-      <ProjectsSection />
-      <motion.div 
-          className="w-full h-2 bg-black border-y border-black" 
-          variants={dividerAnim}
-          initial="hidden"
-          animate="visible"
-      />
-      
-      {/* -------------------- CONTACT FOOTER SECTION -------------------- */}
+      {/* -------------------- FIXED FOOTER SECTION -------------------- */}
       <ContactFooter />
+      
     </div>
   );
 };
