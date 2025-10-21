@@ -8,9 +8,8 @@ import PerspectiveGrid from '../components/Hero/PerspectiveGrid';
 import AboutSection from '../components/layout/AboutSection';
 import ProjectsSection from '@/app/Projects/ProjectsSections';
 import ContactFooter from '@/components/layout/ContactFooter';
-import Link from 'next/link';
 import Image from 'next/image';
-
+import Link from 'next/link';
 // -------------------- FONT DEFINITION --------------------
 const playwrite = Playwrite_AU_TAS({
   weight: 'variable', 
@@ -37,7 +36,7 @@ const HomePage = () => {
   return (
     <div className="min-h-screen">
       
-      <div className="pb-40"> 
+      <div className="pb-1"> 
         <Header />
         
         {/* -------------------- TOP SECTION (First View) -------------------- */}
@@ -85,37 +84,37 @@ const HomePage = () => {
             {/* RIGHT SIDE: Logo (4/12 columns) */}
             <motion.div className="col-span-12 md:col-span-4 flex flex-col items-center justify-center space-y-8" variants={rightItem}>
               
-              {/* RESTORED & FIX 2: Logo Placeholder */}
+              {/* Logo Placeholder Container (Styling the surrounding area) */}
               <motion.div 
-                // Increased size slightly to make it the clear hero focal point
-                className="w-60 h-60 bg-black rounded-full border-4 border-black shadow-xl flex items-center justify-center" 
+                // ADJUSTED: Increased size and restored the styling for visibility
+                className="" 
                 variants={rightItem}
               >
-                {/* FIX 2: Correcting Image Path/Rendering */}
+                {/* Logo Image Component */}
                 <Image
-                  src="/logo-a.png" 
+                  src="/logotop1.png" 
                   alt="Creative Logo"
-                  width={180} // Increased size
-                  height={180} // Increased size
-                  // priority={true} // Add priority to ensure fast loading if this is the main logo
+                  width={300}  // INCREASED SIZE
+                  height={300} // INCREASED SIZE
+                  // Removed unnecessary border classes from Image itself for cleaner rendering
                 />
               </motion.div>
               
               {/* DELETED: The box under the logo is REMOVED */}
               
             </motion.div>
-            
-            {/* CTABox (positioning div remains) */}
-            <motion.div 
-              className="absolute bottom-4 right-4"
-              initial={{ opacity: 0, y: 50 }} 
-              animate={{ opacity: 1, y: 0 }} 
-              transition={{ delay: 0.8, duration: 0.5 }}
-            > 
-               {/* Content here if needed */}
+              
+              {/* CTABox (positioning div remains) */}
+              <motion.div 
+                className="absolute bottom-4 right-4"
+                initial={{ opacity: 0, y: 50 }} 
+                animate={{ opacity: 1, y: 0 }} 
+                transition={{ delay: 0.8, duration: 0.5 }}
+              > 
+              </motion.div>
+
             </motion.div>
 
-          </motion.div>
         </PerspectiveGrid>
         
         {/* Horizontal Dividers and Sections */}
