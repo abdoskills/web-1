@@ -13,7 +13,6 @@ import Link from 'next/link';
 // -------------------- FONT DEFINITION --------------------
 const playwrite = Playwrite_AU_TAS({
   weight: 'variable', 
-  subsets: ['latin'],
 });
 
 // -------------------- ANIMATION CONSTANTS --------------------
