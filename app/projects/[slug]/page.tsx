@@ -10,7 +10,7 @@ import { projectsData, Project } from '../../../data/projects';
 import { Playwrite_AU_TAS } from 'next/font/google';
 
 // --- FONT DEFINITION ---
-const playwrite = Playwrite_AU_TAS({ weight: 'variable', subsets: ['latin'] });
+const playwrite = Playwrite_AU_TAS({ weight: 'variable' });
 
 // Helper functions for YouTube embedding remain outside the component
 
