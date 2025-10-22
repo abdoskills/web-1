@@ -6,8 +6,8 @@ import { Playwrite_AU_TAS } from 'next/font/google'; // <--- ADDED FONT IMPORT
 import Header from '../components/layout/Header';
 import PerspectiveGrid from '../components/Hero/PerspectiveGrid';
 import AboutSection from '../components/layout/AboutSection';
-import ProjectsSection from '@/app/Projects/ProjectsSections';
-import ContactFooter from '@/components/layout/ContactFooter';
+import ProjectsSection from '../app/Projects/ProjectsSections';
+import ContactFooter from '../components/layout/ContactFooter';
 import Image from 'next/image';
 import Link from 'next/link';
 // -------------------- FONT DEFINITION --------------------
